@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { calculatePlanetAges, type TemporalMetrics, calculateTemporalMetrics } from '../utils/temporalEngine';
 import { fetchBirthdayEvents, type HistoricalEvent } from '../utils/wikipediaApi';
+import { SlidingDigit } from './SlidingDigit';
 import { Sparkline } from './Sparkline';
 import html2canvas from 'html2canvas';
 
@@ -170,10 +171,6 @@ export default function AgeWidget() {
   const yearDotX = 80 + 70 * Math.cos(yearProgAngle);
   const yearDotY = 80 + 70 * Math.sin(yearProgAngle);
 
-  // Semicircular Life Progress glowing dot
-  const lifeProgAngle = Math.PI - (metrics.lifeProgress / 100) * Math.PI;
-  const lifeDotX = 80 + 70 * Math.cos(lifeProgAngle);
-  const lifeDotY = 80 - 70 * Math.sin(lifeProgAngle);
 
   // Calculate chronological milestones
   const milestonesList = [
@@ -194,15 +191,12 @@ export default function AgeWidget() {
         <div id="precise-age" className="md:col-span-3 flex flex-col gap-5 text-left z-10">
           <div className="flex flex-col gap-1.5">
             <span className="text-[11px] font-bold text-[var(--text-muted)] tracking-widest uppercase">You are exactly</span>
-            <div className="text-4xl sm:text-5xl lg:text-6xl font-black font-mono tracking-tight leading-none break-words flex items-center tabular-nums">
-              <span className="text-emerald-500">{integerAge}</span>
-              {decimalAge.split('').map((char, index) => (
-                <span 
-                  key={index} 
-                  className={char === '.' ? 'text-purple-500 px-0.5' : 'text-purple-500 w-[0.6em] text-center inline-block'}
-                >
-                  {char}
-                </span>
+            <div className="text-4xl sm:text-5xl lg:text-6xl font-black font-modern tracking-tight leading-none break-words flex items-center select-none text-emerald-500">
+              {integerAge.toString().split('').map((char, idx) => (
+                <SlidingDigit key={`int-${idx}`} value={char} />
+              ))}
+              {decimalAge.split('').map((char, idx) => (
+                <SlidingDigit key={`dec-${idx}`} value={char} />
               ))}
             </div>
             <span className="text-sm font-bold text-[var(--text-secondary)] uppercase tracking-wider mt-1">years old</span>
@@ -321,41 +315,33 @@ export default function AgeWidget() {
       <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 text-left">
         {/* Life Progress */}
         <div id="life-progress" className="glass-card rounded-3xl p-6 flex flex-col justify-between gap-6">
-          <div className="flex items-center gap-2 text-[var(--text-muted)]">
-            <Activity size={14} />
-            <span className="text-xs font-bold tracking-wider uppercase">Life Progress</span>
+          <div className="flex items-center justify-between text-[var(--text-muted)]">
+            <div className="flex items-center gap-2">
+              <Activity size={14} className="text-emerald-500" />
+              <span className="text-xs font-bold tracking-wider uppercase">Life Progress</span>
+            </div>
+            <span className="text-[9px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold">75 Years Lifespan</span>
           </div>
           
-          <div className="flex flex-col items-center">
-            <div className="relative w-48 h-24 flex items-end justify-center overflow-hidden">
-              <svg className="w-full h-full transform rotate-180" viewBox="0 0 160 80">
-                <path 
-                  d="M 10,80 A 70,70 0 0,1 150,80" 
-                  fill="none" 
-                  stroke="var(--bg-ring-track)" 
-                  strokeWidth="10" 
-                  strokeLinecap="round" 
+          <div className="flex flex-col gap-4 my-2">
+            {/* Elegant large ticking odometer */}
+            <div className="flex flex-col">
+              <div className="text-3xl sm:text-4xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
+                {metrics.lifeProgress.toFixed(6).split('').map((char, idx) => (
+                  <SlidingDigit key={`life-${idx}`} value={char} />
+                ))}
+                <span className="text-xl font-bold ml-1 text-emerald-400">%</span>
+              </div>
+              <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-bold mt-2">of estimated life elapsed</span>
+            </div>
+
+            {/* Premium sleek progress bar */}
+            <div className="w-full">
+              <div className="w-full h-2 bg-[var(--bg-ring-track)] rounded-full overflow-hidden p-[1px] border border-white/5">
+                <div 
+                  className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500 shadow-[0_0_8px_rgba(16,185,129,0.3)]" 
+                  style={{ width: `${metrics.lifeProgress}%` }} 
                 />
-                <path 
-                  d="M 10,80 A 70,70 0 0,1 150,80" 
-                  fill="none" 
-                  stroke="url(#lifeGradient)" 
-                  strokeWidth="10" 
-                  strokeLinecap="round" 
-                  strokeDasharray="219.9"
-                  strokeDashoffset={219.9 - (metrics.lifeProgress / 100) * 219.9}
-                />
-                <circle cx={lifeDotX} cy={lifeDotY} r="4" fill="#22c55e" className="filter drop-shadow-[0_0_5px_#22c55e]" />
-                <defs>
-                  <linearGradient id="lifeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#a855f7" />
-                    <stop offset="100%" stopColor="#22c55e" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute bottom-0 flex flex-col items-center justify-end">
-                <span className="text-3xl font-black font-mono leading-none tabular-nums">{metrics.lifeProgress.toFixed(6)}%</span>
-                <span className="text-[9px] text-[var(--text-muted)] uppercase tracking-wider mt-1">of life completed</span>
               </div>
             </div>
           </div>
@@ -389,24 +375,40 @@ export default function AgeWidget() {
           </div>
 
           {/* Countdown Clock */}
-          <div className="flex items-center justify-between text-center max-w-[280px] mx-auto w-full">
+          <div className="flex items-center justify-between text-center max-w-[280px] mx-auto w-full select-none font-modern">
             <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black font-mono text-[var(--text-primary)]">{metrics.nextBirthday.days}</span>
+              <div className="flex items-center text-2xl sm:text-3xl font-black text-emerald-500">
+                {metrics.nextBirthday.days.toString().split('').map((char, idx) => (
+                  <SlidingDigit key={`days-${idx}`} value={char} />
+                ))}
+              </div>
               <span className="text-[8px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">days</span>
             </div>
-            <span className="text-xl font-bold text-[var(--text-muted)]">:</span>
+            <span className="text-xl font-bold text-[var(--text-muted)] mt-[-10px]">:</span>
             <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black font-mono text-[var(--text-primary)]">{metrics.nextBirthday.hours.toString().padStart(2, '0')}</span>
+              <div className="flex items-center text-2xl sm:text-3xl font-black text-emerald-500">
+                {metrics.nextBirthday.hours.toString().padStart(2, '0').split('').map((char, idx) => (
+                  <SlidingDigit key={`hours-${idx}`} value={char} />
+                ))}
+              </div>
               <span className="text-[8px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">hrs</span>
             </div>
-            <span className="text-xl font-bold text-[var(--text-muted)]">:</span>
+            <span className="text-xl font-bold text-[var(--text-muted)] mt-[-10px]">:</span>
             <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black font-mono text-[var(--text-primary)]">{metrics.nextBirthday.minutes.toString().padStart(2, '0')}</span>
+              <div className="flex items-center text-2xl sm:text-3xl font-black text-emerald-500">
+                {metrics.nextBirthday.minutes.toString().padStart(2, '0').split('').map((char, idx) => (
+                  <SlidingDigit key={`minutes-${idx}`} value={char} />
+                ))}
+              </div>
               <span className="text-[8px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">mins</span>
             </div>
-            <span className="text-xl font-bold text-[var(--text-muted)]">:</span>
+            <span className="text-xl font-bold text-[var(--text-muted)] mt-[-10px]">:</span>
             <div className="flex flex-col items-center">
-              <span className="text-2xl sm:text-3xl font-black font-mono text-[var(--text-primary)]">{metrics.nextBirthday.seconds.toString().padStart(2, '0')}</span>
+              <div className="flex items-center text-2xl sm:text-3xl font-black text-emerald-500">
+                {metrics.nextBirthday.seconds.toString().padStart(2, '0').split('').map((char, idx) => (
+                  <SlidingDigit key={`seconds-${idx}`} value={char} />
+                ))}
+              </div>
               <span className="text-[8px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">secs</span>
             </div>
           </div>
@@ -519,17 +521,14 @@ export default function AgeWidget() {
             <div className="absolute top-1/2 left-1/4 w-32 h-32 rounded-full bg-emerald-500/20 blur-2xl pointer-events-none" />
             <div className="absolute bottom-1/4 right-1/4 w-32 h-32 rounded-full bg-purple-500/20 blur-2xl pointer-events-none" />
 
-            <div className="flex flex-col gap-1 relative z-10 font-mono">
+            <div className="flex flex-col gap-1 relative z-10 font-modern">
               <span className="text-[9px] font-bold text-emerald-400 tracking-widest uppercase">I am exactly</span>
-              <div className="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight leading-none mt-1 flex items-center tabular-nums">
-                <span className="text-emerald-400">{integerAge}</span>
-                {decimalAge.split('').map((char, index) => (
-                  <span 
-                    key={index} 
-                    className={char === '.' ? 'text-purple-400 px-0.5' : 'text-purple-400 w-[0.6em] text-center inline-block'}
-                  >
-                    {char}
-                  </span>
+              <div className="text-2xl sm:text-3xl font-black font-modern tracking-tight leading-none mt-1 flex items-center select-none text-emerald-400">
+                {integerAge.toString().split('').map((char, idx) => (
+                  <SlidingDigit key={`int-${idx}`} value={char} />
+                ))}
+                {decimalAge.split('').map((char, idx) => (
+                  <SlidingDigit key={`dec-${idx}`} value={char} />
                 ))}
               </div>
               <span className="text-[10px] font-semibold text-slate-300 mt-1 uppercase tracking-wider font-sans">years old</span>
@@ -730,15 +729,12 @@ export default function AgeWidget() {
           <div className="glass-card rounded-2xl p-5 border border-emerald-500/20 flex flex-col gap-3 relative overflow-hidden bg-[var(--bg-secondary)]/30">
             <div className="absolute top-1/2 left-1/2 w-20 h-20 bg-emerald-500/5 blur-2xl rounded-full" />
             <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-wider">You are exactly</span>
-            <div className="text-xl font-black font-mono tracking-tight leading-none text-[var(--text-primary)] flex items-center tabular-nums">
-              <span className="text-emerald-500">{integerAge}</span>
-              {decimalAge.split('').map((char, index) => (
-                <span 
-                  key={index} 
-                  className={char === '.' ? 'text-purple-500 px-0.5' : 'text-purple-500 w-[0.6em] text-center inline-block'}
-                >
-                  {char}
-                </span>
+            <div className="text-xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
+              {integerAge.toString().split('').map((char, idx) => (
+                <SlidingDigit key={`int-${idx}`} value={char} />
+              ))}
+              {decimalAge.split('').map((char, idx) => (
+                <SlidingDigit key={`dec-${idx}`} value={char} />
               ))}
             </div>
             <span className="text-[9px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">years old</span>

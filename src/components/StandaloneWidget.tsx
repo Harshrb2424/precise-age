@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { calculateTemporalMetrics, type TemporalMetrics } from '../utils/temporalEngine';
+import { SlidingDigit } from './SlidingDigit';
 
 export const StandaloneWidget: React.FC = () => {
   const [searchParams] = useSearchParams();
@@ -47,6 +48,9 @@ export const StandaloneWidget: React.FC = () => {
     );
   }
 
+  const integerAge = Math.floor(metrics.preciseAge);
+  const decimalAge = (metrics.preciseAge - integerAge).toFixed(8).substring(1);
+
   // Get custom/default title
   const displayTitle = titleParam || (
     type === 'age' ? 'Precise Age' :
@@ -77,9 +81,14 @@ export const StandaloneWidget: React.FC = () => {
       <div className="flex-1 flex flex-col justify-center py-4">
         {type === 'age' && (
           <div className="flex flex-col gap-1">
-            <span className="text-3xl font-black font-mono tracking-tight" style={{ color: 'var(--text-primary)' }}>
-              {metrics.preciseAge.toFixed(8)}
-            </span>
+            <div className="text-3xl font-black font-modern tracking-tight flex items-center select-none" style={{ color: colorParam }}>
+              {integerAge.toString().split('').map((char, idx) => (
+                <SlidingDigit key={`int-${idx}`} value={char} />
+              ))}
+              {decimalAge.split('').map((char, idx) => (
+                <SlidingDigit key={`dec-${idx}`} value={char} />
+              ))}
+            </div>
             <span className="text-[11px] text-[var(--text-secondary)]">
               That's {metrics.years}y, {metrics.months}m, {metrics.days}d, {metrics.hours}h, {metrics.minutes}m
             </span>

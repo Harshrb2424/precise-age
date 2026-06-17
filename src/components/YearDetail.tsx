@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { calculateTemporalMetrics, type TemporalMetrics } from '../utils/temporalEngine';
+import { SlidingDigit } from './SlidingDigit';
 
 export const YearDetail: React.FC = () => {
   const navigate = useNavigate();
@@ -78,8 +79,13 @@ export const YearDetail: React.FC = () => {
               />
             </svg>
             <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-2xl sm:text-3xl font-black font-mono tabular-nums">{metrics.yearProgress.toFixed(8)}%</span>
-              <span className="text-[9px] text-[var(--text-muted)] tracking-widest uppercase mt-1">Expired</span>
+              <div className="text-xl sm:text-2xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
+                {metrics.yearProgress.toFixed(8).split('').map((char, idx) => (
+                  <SlidingDigit key={`year-${idx}`} value={char} />
+                ))}
+                <span className="text-sm font-bold ml-0.5">%</span>
+              </div>
+              <span className="text-[9px] text-[var(--text-muted)] tracking-widest uppercase mt-2 font-bold">Expired</span>
             </div>
           </div>
 
@@ -97,8 +103,8 @@ export const YearDetail: React.FC = () => {
               {quarters.map((q) => (
                 <div key={q.name} className="flex flex-col gap-1.5 text-xs">
                   <div className="flex justify-between font-semibold">
-                    <span className="text-[var(--text-secondary)]">{q.name}</span>
-                    <span className="text-emerald-500 font-mono">{q.progress.toFixed(2)}%</span>
+                    <span className="text-[var(--text-secondary)] font-medium">{q.name}</span>
+                    <span className="text-emerald-500 font-modern font-black text-sm">{q.progress.toFixed(2)}%</span>
                   </div>
                   <div className="w-full h-2 bg-[var(--bg-ring-track)] rounded-full overflow-hidden border border-[var(--border-card)]">
                     <div 

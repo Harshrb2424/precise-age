@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Hourglass, Calendar } from 'lucide-react';
 import { useTemporalMetrics } from '../hooks/useTemporalMetrics';
 import { fetchBirthdayEvents, type HistoricalEvent } from '../utils/wikipediaApi';
+import { SlidingDigit } from './SlidingDigit';
 
 export const BirthdayDetail: React.FC = () => {
   const { dob } = useParams<{ dob: string }>();
@@ -74,24 +75,40 @@ export const BirthdayDetail: React.FC = () => {
         </div>
 
         {/* Countdown Clock */}
-        <div className="flex items-center justify-between text-center max-w-[400px] w-full mt-4">
+        <div className="flex items-center justify-between text-center max-w-[400px] w-full mt-4 select-none font-modern">
           <div className="flex flex-col items-center">
-            <span className="text-4xl sm:text-5xl font-black font-mono text-[var(--text-primary)] tabular-nums">{metrics.nextBirthday.days}</span>
+            <div className="flex items-center text-4xl sm:text-5xl font-black text-emerald-500">
+              {metrics.nextBirthday.days.toString().split('').map((char, idx) => (
+                <SlidingDigit key={`days-${idx}`} value={char} />
+              ))}
+            </div>
             <span className="text-[9px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">days</span>
           </div>
-          <span className="text-2xl font-bold text-[var(--text-muted)] animate-pulse">:</span>
+          <span className="text-2xl font-bold text-[var(--text-muted)] mt-[-15px]">:</span>
           <div className="flex flex-col items-center">
-            <span className="text-4xl sm:text-5xl font-black font-mono text-[var(--text-primary)] tabular-nums">{metrics.nextBirthday.hours.toString().padStart(2, '0')}</span>
+            <div className="flex items-center text-4xl sm:text-5xl font-black text-emerald-500">
+              {metrics.nextBirthday.hours.toString().padStart(2, '0').split('').map((char, idx) => (
+                <SlidingDigit key={`hours-${idx}`} value={char} />
+              ))}
+            </div>
             <span className="text-[9px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">hours</span>
           </div>
-          <span className="text-2xl font-bold text-[var(--text-muted)] animate-pulse">:</span>
+          <span className="text-2xl font-bold text-[var(--text-muted)] mt-[-15px]">:</span>
           <div className="flex flex-col items-center">
-            <span className="text-4xl sm:text-5xl font-black font-mono text-[var(--text-primary)] tabular-nums">{metrics.nextBirthday.minutes.toString().padStart(2, '0')}</span>
+            <div className="flex items-center text-4xl sm:text-5xl font-black text-emerald-500">
+              {metrics.nextBirthday.minutes.toString().padStart(2, '0').split('').map((char, idx) => (
+                <SlidingDigit key={`minutes-${idx}`} value={char} />
+              ))}
+            </div>
             <span className="text-[9px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">minutes</span>
           </div>
-          <span className="text-2xl font-bold text-[var(--text-muted)] animate-pulse">:</span>
+          <span className="text-2xl font-bold text-[var(--text-muted)] mt-[-15px]">:</span>
           <div className="flex flex-col items-center">
-            <span className="text-4xl sm:text-5xl font-black font-mono text-[var(--text-primary)] tabular-nums">{metrics.nextBirthday.seconds.toString().padStart(2, '0')}</span>
+            <div className="flex items-center text-4xl sm:text-5xl font-black text-emerald-500">
+              {metrics.nextBirthday.seconds.toString().padStart(2, '0').split('').map((char, idx) => (
+                <SlidingDigit key={`seconds-${idx}`} value={char} />
+              ))}
+            </div>
             <span className="text-[9px] text-[var(--text-muted)] tracking-wider font-bold uppercase mt-1">seconds</span>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { Award, ArrowLeft, Globe2 } from 'lucide-react';
 import { useTemporalMetrics } from '../hooks/useTemporalMetrics';
 import { calculatePlanetAges } from '../utils/temporalEngine';
+import { SlidingDigit } from './SlidingDigit';
 
 export const AgeDetail: React.FC = () => {
   const { dob } = useParams<{ dob: string }>();
@@ -80,15 +81,12 @@ export const AgeDetail: React.FC = () => {
         
         <span className="text-[10px] font-bold text-[var(--text-muted)] tracking-widest uppercase">Ticking Counter</span>
         
-        <div className="text-4xl sm:text-5xl lg:text-7xl font-black font-mono tracking-tight leading-none flex items-center tabular-nums">
-          <span className="text-emerald-500">{integerAge}</span>
-          {decimalAge.split('').map((char, index) => (
-            <span 
-              key={index} 
-              className={char === '.' ? 'text-purple-500 px-0.5' : 'text-purple-500 w-[0.6em] text-center inline-block'}
-            >
-              {char}
-            </span>
+        <div className="text-4xl sm:text-5xl lg:text-7xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
+          {integerAge.toString().split('').map((char, idx) => (
+            <SlidingDigit key={`int-${idx}`} value={char} />
+          ))}
+          {decimalAge.split('').map((char, idx) => (
+            <SlidingDigit key={`dec-${idx}`} value={char} />
           ))}
         </div>
 
