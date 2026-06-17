@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { calculateTemporalMetrics, type TemporalMetrics } from '../utils/temporalEngine';
 
-export function useTemporalMetrics(dobString: string | null, lifespan: number = 79): TemporalMetrics | null {
+export function useTemporalMetrics(dobString: string | null, lifespan: number = 75): TemporalMetrics | null {
   const [metrics, setMetrics] = useState<TemporalMetrics | null>(null);
 
   useEffect(() => {

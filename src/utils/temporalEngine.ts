@@ -44,7 +44,7 @@ export const PLANETARY_PERIODS = [
   { name: 'Neptune', orbitalPeriod: 164.79132 },
 ];
 
-export function calculateTemporalMetrics(dob: Date, lifespan: number = 79): TemporalMetrics {
+export function calculateTemporalMetrics(dob: Date, lifespan: number = 75): TemporalMetrics {
   const now = new Date();
   const diffMs = now.getTime() - dob.getTime();
   

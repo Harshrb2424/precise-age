@@ -4,12 +4,15 @@ import { Navbar } from './components/Navbar';
 import { Sidebar } from './components/Sidebar';
 import { Landing } from './components/Landing';
 import { Dashboard } from './components/Dashboard';
-import { WidgetCustomizer } from './components/WidgetCustomizer';
 import { StandaloneWidget } from './components/StandaloneWidget';
 import { ApiDoc } from './components/ApiDoc';
 import { About } from './components/About';
 import { useTemporalMetrics } from './hooks/useTemporalMetrics';
-import { calculateTemporalMetrics, type TemporalMetrics } from './utils/temporalEngine';
+import { WidgetsGallery } from './components/WidgetsGallery';
+import { WidgetCustomizerSub } from './components/WidgetCustomizerSub';
+import { AgeDetail } from './components/AgeDetail';
+import { YearDetail } from './components/YearDetail';
+import { BirthdayDetail } from './components/BirthdayDetail';
 
 // App Shell Wrapper that handles layouts (hiding nav/sidebar for widgets)
 const AppContent: React.FC<{
@@ -19,7 +22,7 @@ const AppContent: React.FC<{
   onUpdateDob: (newDob: string) => void;
 }> = ({ theme, toggleTheme, dob, onUpdateDob }) => {
   const location = useLocation();
-  const isWidgetRoute = location.pathname.startsWith('/widget');
+  const isWidgetRoute = location.pathname === '/widget';
 
   // If this is a standalone widget, just render the widget with no chrome
   if (isWidgetRoute) {
@@ -50,11 +53,17 @@ const AppContent: React.FC<{
         <div className="flex-1 min-w-0">
           <Routes>
             <Route path="/" element={<HomeRoute onUpdateDob={onUpdateDob} />} />
-            <Route path="/year" element={<YearProgressRoute />} />
-            <Route path="/widgets" element={<WidgetCustomizer />} />
+            <Route path="/widgets" element={<WidgetsGallery />} />
+            <Route path="/widgets/:widgetId" element={<WidgetCustomizerSub />} />
             <Route path="/api" element={<ApiDoc />} />
             <Route path="/about" element={<About />} />
             <Route path="/:dob" element={<DashboardRoute onUpdateDob={onUpdateDob} />} />
+            <Route path="/:dob/age" element={<AgeDetail />} />
+            <Route path="/:dob/year" element={<YearDetail />} />
+            <Route path="/:dob/birthday" element={<BirthdayDetail />} />
+            <Route path="/age" element={<LocalStorageRedirect target="/age" />} />
+            <Route path="/year" element={<LocalStorageRedirect target="/year" />} />
+            <Route path="/birthday" element={<LocalStorageRedirect target="/birthday" />} />
             {/* Fallback */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
@@ -64,8 +73,10 @@ const AppContent: React.FC<{
       {/* Footer */}
       <footer className="w-full border-t border-[var(--border-card)] bg-[var(--bg-secondary)]/30 backdrop-blur px-6 py-6 mt-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[var(--text-muted)] gap-4 transition-colors">
         <div className="flex items-center gap-2">
-          <span className="font-bold text-emerald-500 font-display">time.harshrb.in</span>
-          <span>&copy; {new Date().getFullYear()}</span>
+          <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+          </svg>
+          <span className="font-bold text-white font-display">time.harshrb.in</span>
         </div>
         <div className="flex gap-6">
           <a href="/about" className="hover:text-emerald-500 transition-colors">About</a>
@@ -74,7 +85,7 @@ const AppContent: React.FC<{
           <a href="#" className="hover:text-emerald-500 transition-colors">Contact</a>
         </div>
         <div>
-          Made with <span className="text-emerald-500 font-bold">⚡</span> by Harsh
+          Made with <span className="text-amber-400">⚡</span> by Harsh
         </div>
       </footer>
     </div>
@@ -126,121 +137,18 @@ const DashboardRoute: React.FC<{ onUpdateDob: (dob: string) => void }> = ({ onUp
   return <Dashboard metrics={metrics} dobString={dob} />;
 };
 
-// Year Progress Dashboard Route
-const YearProgressRoute: React.FC = () => {
-  const [metrics, setMetrics] = useState<TemporalMetrics | null>(null);
-
+// Helper component to redirect to dashboard sub-routes based on stored DOB
+const LocalStorageRedirect: React.FC<{ target: string }> = ({ target }) => {
+  const navigate = useNavigate();
   useEffect(() => {
-    const dob = new Date('2000-01-01'); // Arbitrary date for general year progress ticking
-    let animId: number;
-
-    const tick = () => {
-      setMetrics(calculateTemporalMetrics(dob));
-      animId = requestAnimationFrame(tick);
-    };
-
-    tick();
-
-    return () => {
-      cancelAnimationFrame(animId);
-    };
-  }, []);
-
-  if (!metrics) {
-    return (
-      <div className="flex h-[400px] items-center justify-center text-sm font-semibold text-[var(--text-muted)] animate-pulse">
-        Calculating Year Progress...
-      </div>
-    );
-  }
-
-  const currentYear = new Date().getFullYear();
-
-  // Calculate detailed progress metrics
-  const quarters = [
-    { name: 'Q1 (Jan - Mar)', progress: Math.min(100, Math.max(0, ((metrics.daysIntoYear) / 90) * 100)) },
-    { name: 'Q2 (Apr - Jun)', progress: Math.min(100, Math.max(0, ((metrics.daysIntoYear - 90) / 91) * 100)) },
-    { name: 'Q3 (Jul - Sep)', progress: Math.min(100, Math.max(0, ((metrics.daysIntoYear - 181) / 92) * 100)) },
-    { name: 'Q4 (Oct - Dec)', progress: Math.min(100, Math.max(0, ((metrics.daysIntoYear - 273) / 92) * 100)) },
-  ];
-
-  return (
-    <div className="flex flex-col gap-6 text-left pb-12">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-3xl font-extrabold tracking-tight font-display bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
-          {currentYear} Year Progress
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          A granular breakdown of the current calendar year's expiration in real-time.
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-        {/* Left: Giant Progress Circular Gauge */}
-        <div className="lg:col-span-1 glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between text-center gap-6">
-          <span className="text-xs font-bold text-[var(--text-muted)] tracking-widest uppercase">Expiration Rate</span>
-
-          <div className="relative w-48 h-48 flex items-center justify-center">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 160 160">
-              <circle cx="80" cy="80" r="70" className="stroke-[var(--bg-ring-track)] fill-transparent" strokeWidth="10" />
-              <circle 
-                cx="80" 
-                cy="80" 
-                r="70" 
-                className="fill-transparent stroke-emerald-500 stroke-linecap-round" 
-                strokeWidth="10"
-                strokeDasharray="439.8"
-                strokeDashoffset={439.8 - (metrics.yearProgress / 100) * 439.8}
-              />
-            </svg>
-            <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-3xl font-black font-mono">{metrics.yearProgress.toFixed(8)}%</span>
-              <span className="text-[9px] text-[var(--text-muted)] tracking-widest uppercase mt-1">Expired</span>
-            </div>
-          </div>
-
-          <div className="text-xs text-[var(--text-secondary)]">
-            {metrics.totalDaysInYear - metrics.daysIntoYear} days remaining in {currentYear}
-          </div>
-        </div>
-
-        {/* Right: Quarters and Stats */}
-        <div className="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-6 justify-between">
-          <div className="flex flex-col gap-4">
-            <span className="text-xs font-bold text-[var(--text-muted)] tracking-widest uppercase border-b border-[var(--border-card)] pb-3">Quarterly Expirations</span>
-            
-            <div className="flex flex-col gap-4">
-              {quarters.map((q) => (
-                <div key={q.name} className="flex flex-col gap-1.5 text-xs">
-                  <div className="flex justify-between font-semibold">
-                    <span className="text-[var(--text-secondary)]">{q.name}</span>
-                    <span className="text-emerald-500 font-mono">{q.progress.toFixed(2)}%</span>
-                  </div>
-                  <div className="w-full h-2 bg-[var(--bg-ring-track)] rounded-full overflow-hidden border border-[var(--border-card)]">
-                    <div 
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-300"
-                      style={{ width: `${q.progress}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 border-t border-[var(--border-card)] pt-6 text-center text-xs">
-            <div className="flex flex-col">
-              <span className="text-[var(--text-muted)]">Days Completed</span>
-              <span className="text-lg font-black mt-1 text-emerald-500">{metrics.daysIntoYear}</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-[var(--text-muted)]">Days Total</span>
-              <span className="text-lg font-black mt-1 text-[var(--text-primary)]">{metrics.totalDaysInYear}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+    const savedDob = localStorage.getItem('dob');
+    if (savedDob) {
+      navigate(`/${savedDob}${target}`, { replace: true });
+    } else {
+      navigate('/', { replace: true });
+    }
+  }, [navigate, target]);
+  return null;
 };
 
 export default function App() {

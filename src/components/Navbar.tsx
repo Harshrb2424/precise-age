@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Sun, Moon, LogIn } from 'lucide-react';
+import { Sun, Moon } from 'lucide-react';
 
 interface NavbarProps {
   theme: 'dark' | 'light';
@@ -18,56 +18,63 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[var(--border-card)] bg-[var(--bg-secondary)]/80 backdrop-blur-md px-6 py-4 flex items-center justify-between transition-colors duration-300">
+      {/* Brand Logo */}
       <div className="flex items-center gap-2">
-        <Link to="/" className="flex items-center gap-2 text-xl font-bold font-display text-emerald-500 hover:text-emerald-400 transition-colors">
-          <svg className="w-6 h-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <Link to="/" className="flex items-center gap-2 text-base font-extrabold font-display hover:opacity-90 transition-opacity">
+          <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
           </svg>
-          <span>time.harshrb.in</span>
+          <span className="text-white tracking-tight">time.harshrb.in</span>
         </Link>
       </div>
 
-      <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+      {/* Nav Links */}
+      <nav className="hidden md:flex items-center gap-8 text-[11px] font-bold uppercase tracking-wider">
         <Link 
           to="/" 
-          className={`transition-colors hover:text-emerald-400 ${isActive('/dashboard') ? 'text-emerald-500 font-semibold' : 'text-[var(--text-secondary)]'}`}
+          className={`transition-colors hover:text-emerald-400 ${isActive('/dashboard') ? 'text-emerald-500' : 'text-[var(--text-secondary)]'}`}
         >
           Dashboard
         </Link>
         <Link 
           to="/widgets" 
-          className={`transition-colors hover:text-emerald-400 ${isActive('/widgets') ? 'text-emerald-500 font-semibold' : 'text-[var(--text-secondary)]'}`}
+          className={`transition-colors hover:text-emerald-400 ${isActive('/widgets') ? 'text-emerald-500' : 'text-[var(--text-secondary)]'}`}
         >
           Widgets
         </Link>
         <Link 
           to="/api" 
-          className={`transition-colors hover:text-emerald-400 ${isActive('/api') ? 'text-emerald-500 font-semibold' : 'text-[var(--text-secondary)]'}`}
+          className={`transition-colors hover:text-emerald-400 ${isActive('/api') ? 'text-emerald-500' : 'text-[var(--text-secondary)]'}`}
         >
           API
         </Link>
         <Link 
           to="/about" 
-          className={`transition-colors hover:text-emerald-400 ${isActive('/about') ? 'text-emerald-500 font-semibold' : 'text-[var(--text-secondary)]'}`}
+          className={`transition-colors hover:text-emerald-400 ${isActive('/about') ? 'text-emerald-500' : 'text-[var(--text-secondary)]'}`}
         >
           About
         </Link>
       </nav>
 
+      {/* Right Actions */}
       <div className="flex items-center gap-4">
-        {/* Theme Toggle Button */}
+        {/* Combined Sun/Moon Toggle */}
         <button 
           onClick={toggleTheme}
-          className="p-2 rounded-lg border border-[var(--border-card)] hover:bg-emerald-500/10 hover:border-emerald-500/30 text-[var(--text-secondary)] hover:text-emerald-500 transition-all cursor-pointer"
+          className="p-2 rounded-xl border border-[var(--border-card)] hover:bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-emerald-500 transition-all cursor-pointer flex items-center justify-center gap-1.5"
           aria-label="Toggle Theme"
         >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-
-        {/* Sign In Button */}
-        <button className="flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30 active:scale-95 transition-all cursor-pointer">
-          <LogIn size={16} />
-          <span>Sign in</span>
+          {theme === 'dark' ? (
+            <>
+              <Sun size={14} className="text-emerald-500" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)]" />
+            </>
+          ) : (
+            <>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <Moon size={14} className="text-emerald-500" />
+            </>
+          )}
         </button>
       </div>
     </header>

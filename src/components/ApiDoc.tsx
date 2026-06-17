@@ -80,7 +80,7 @@ export const ApiDoc: React.FC = () => {
                     <span className="font-mono text-[var(--text-secondary)]">lifespan</span>
                     <span className="text-[9px] text-[var(--text-muted)]">Optional • Number</span>
                   </div>
-                  <span className="text-[var(--text-secondary)]">Lifespan estimation (default 79)</span>
+                  <span className="text-[var(--text-secondary)]">Lifespan estimation (default 75)</span>
                 </div>
               </div>
             </div>
