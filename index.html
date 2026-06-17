@@ -1,27 +1,20 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title id="pageTitle">Your Age</title>
-  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-</head>
-<body>
-<div>
-  <h2 id="ageHeader">Your Age is</h2>
-<div id="animatedValue" class="animate__animated animate__fadeIn"></div>
-</div>
-<form action="/action_page.php" >
-  <label for="birthday">Birthday:</label>
-  <input type="date" id="birthday" name="birthday">
-</form>
-<a id="hbd" href="index.html">View Precise Age</a>
-<a id="celebrate">View Year %</a>
-
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-<script src="index.js"></script>
-</body>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Where are you in time? Track your precise age, calendar year progress, planetary orbits, and next birthday countdowns in real-time. Embed custom widgets anywhere." />
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="time.harshrb.in — Where are you in time?" />
+    <meta property="og:description" content="Discover your exact decimal age and track life progress in real-time." />
+    
+    <title>time.harshrb.in — Where are you in time?</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
