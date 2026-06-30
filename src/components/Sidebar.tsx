@@ -29,38 +29,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ dobString, onUpdateDob }) => {
     { id: 'precise-age', label: 'Precise Age', icon: <Clock size={16} />, path: dobString ? `/${dobString}/age` : '/age' },
     { id: 'year-progress', label: 'Year Progress', icon: <Percent size={16} />, path: dobString ? `/${dobString}/year` : '/year' },
     { id: 'birthday-countdown', label: 'Birthday Countdown', icon: <Hourglass size={16} />, path: dobString ? `/${dobString}/birthday` : '/birthday' },
-    { id: 'life-progress', label: 'Life Progress', icon: <Activity size={16} />, scrollId: 'life-progress' },
-    { id: 'compare', label: 'Compare', icon: <Users size={16} />, scrollId: 'compare' },
-    { id: 'planet-age', label: 'Planet Age', icon: <Globe2 size={16} />, scrollId: 'planet-age' },
-    { id: 'milestones', label: 'Milestones', icon: <Award size={16} />, scrollId: 'milestones' },
+    { id: 'life-progress', label: 'Life Progress', icon: <Activity size={16} />, path: dobString ? `/${dobString}/progress` : '/progress' },
+    { id: 'compare', label: 'Compare', icon: <Users size={16} />, path: dobString ? `/${dobString}/compare` : '/compare' },
+    { id: 'planet-age', label: 'Planet Age', icon: <Globe2 size={16} />, path: dobString ? `/${dobString}/planets` : '/planets' },
+    { id: 'milestones', label: 'Milestones', icon: <Award size={16} />, path: dobString ? `/${dobString}/milestones` : '/milestones' },
   ];
 
   const handleItemClick = (item: typeof navItems[0]) => {
-    if (item.path) {
-      navigate(item.path);
-    } else if (item.scrollId) {
-      const mainDashboardPath = dobString ? `/${dobString}` : '/';
-      if (location.pathname !== mainDashboardPath) {
-        // Redirect to dashboard, then scroll
-        navigate(mainDashboardPath);
-        setTimeout(() => {
-          const element = document.getElementById(item.scrollId!);
-          if (element) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 150);
-      } else {
-        const element = document.getElementById(item.scrollId);
-        if (element) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }
+    navigate(item.path);
   };
 
   const isActive = (item: typeof navItems[0]) => {
-    if (item.path) {
-      return location.pathname === item.path;
-    }
-    // For scroll-only elements, active if we are on dashboard and URL hash matches
-    const mainDashboardPath = dobString ? `/${dobString}` : '/';
-    return location.pathname === mainDashboardPath;
+    return location.pathname === item.path;
   };
 
   const handleSaveDob = () => {
@@ -92,10 +72,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ dobString, onUpdateDob }) => {
             <button
               key={item.id}
               onClick={() => handleItemClick(item)}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all text-left cursor-pointer ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-xs font-semibold tracking-wide transition-all text-left cursor-pointer border ${
                 active 
-                  ? 'text-emerald-400 bg-emerald-500/10 border-l-2 border-emerald-500' 
-                  : 'text-[var(--text-secondary)] hover:text-emerald-400 hover:bg-emerald-500/5'
+                  ? 'text-emerald-400 bg-gradient-to-r from-emerald-500/15 to-emerald-500/5 border-emerald-500/30 shadow-[0_0_12px_rgba(16,185,129,0.12)]' 
+                  : 'text-[var(--text-secondary)] border-transparent hover:text-emerald-400 hover:bg-emerald-500/5'
               }`}
             >
               <span className={active ? 'text-emerald-400' : 'text-[var(--text-muted)]'}>

@@ -19,7 +19,6 @@ import {
 import { calculatePlanetAges, type TemporalMetrics, calculateTemporalMetrics } from '../utils/temporalEngine';
 import { fetchBirthdayEvents, type HistoricalEvent } from '../utils/wikipediaApi';
 import { SlidingDigit } from './SlidingDigit';
-import { Sparkline } from './Sparkline';
 import html2canvas from 'html2canvas';
 
 interface DashboardProps {
@@ -226,6 +225,7 @@ export default function AgeWidget() {
                 stroke="url(#circularYearGradient)"
                 strokeDasharray="439.8"
                 strokeDashoffset={439.8 - (metrics.yearProgress / 100) * 439.8}
+                style={{ filter: 'drop-shadow(0 0 6px rgba(59, 130, 246, 0.55))' }}
               />
               <circle cx={yearDotX} cy={yearDotY} r="4.5" fill="#a855f7" className="filter drop-shadow-[0_0_6px_#a855f7]" />
               <defs>
@@ -262,7 +262,6 @@ export default function AgeWidget() {
             </span>
             <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">days</span>
           </div>
-          <Sparkline color="#22c55e" />
         </div>
 
         {/* Hours Lived */}
@@ -277,7 +276,6 @@ export default function AgeWidget() {
             </span>
             <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">hours</span>
           </div>
-          <Sparkline color="#a855f7" />
         </div>
 
         {/* Minutes Lived */}
@@ -292,7 +290,6 @@ export default function AgeWidget() {
             </span>
             <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">minutes</span>
           </div>
-          <Sparkline color="#3b82f6" />
         </div>
 
         {/* Seconds Lived */}
@@ -307,7 +304,6 @@ export default function AgeWidget() {
             </span>
             <span className="text-[10px] text-[var(--text-muted)] uppercase tracking-wider font-semibold">seconds</span>
           </div>
-          <Sparkline color="#eab308" />
         </div>
       </section>
 
@@ -350,7 +346,7 @@ export default function AgeWidget() {
             <span className="text-[var(--text-secondary)]">Estimated lifespan: <strong>75 years</strong></span>
             <span className="text-emerald-500 font-semibold">You have ~{metrics.yearsRemaining.toFixed(1)} years left</span>
             <button 
-              onClick={() => navigate(`/${dobString}/age`)}
+              onClick={() => navigate(`/${dobString}/progress`)}
               className="text-[9px] font-bold text-[var(--text-muted)] hover:text-emerald-500 transition-colors mt-2 flex items-center justify-center gap-1 cursor-pointer"
             >
               <span>View Details</span>
@@ -413,7 +409,10 @@ export default function AgeWidget() {
             </div>
           </div>
 
-          <button className="w-full py-2.5 px-4 rounded-xl text-[10px] font-bold bg-[var(--bg-secondary)] border border-[var(--border-card)] hover:border-emerald-500/20 text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer transition-all">
+          <button 
+            onClick={() => navigate(`/${dobString}/birthday`)}
+            className="w-full py-2.5 px-4 rounded-xl text-[10px] font-bold bg-[var(--bg-secondary)] border border-[var(--border-card)] hover:border-emerald-500/20 text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer transition-all"
+          >
             <span>View Countdown</span>
           </button>
         </div>
@@ -475,6 +474,12 @@ export default function AgeWidget() {
               </div>
             ))}
           </div>
+          <button 
+            onClick={() => navigate(`/${dobString}/planets`)}
+            className="w-full py-2.5 px-4 rounded-xl text-[10px] font-bold bg-[var(--bg-secondary)] border border-[var(--border-card)] hover:border-emerald-500/20 text-[var(--text-primary)] flex items-center justify-center gap-2 cursor-pointer transition-all mt-2"
+          >
+            <span>View Details</span>
+          </button>
         </div>
 
         {/* Wikipedia events */}
@@ -630,6 +635,15 @@ export default function AgeWidget() {
             </div>
           )}
         </div>
+        <div className="flex justify-end mt-2">
+          <button 
+            onClick={() => navigate(`/${dobString}/compare`)}
+            className="py-2.5 px-4 rounded-xl text-xs font-bold bg-[var(--bg-secondary)] border border-[var(--border-card)] hover:border-emerald-500/20 text-[var(--text-primary)] flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+          >
+            <span>Full Comparison Timeline</span>
+            <ChevronRight size={12} />
+          </button>
+        </div>
       </section>
 
       {/* 6. Upcoming Milestones Section (Interactive Custom Addition) */}
@@ -665,6 +679,15 @@ export default function AgeWidget() {
               </div>
             );
           })}
+        </div>
+        <div className="flex justify-end mt-2">
+          <button 
+            onClick={() => navigate(`/${dobString}/milestones`)}
+            className="py-2.5 px-4 rounded-xl text-xs font-bold bg-[var(--bg-secondary)] border border-[var(--border-card)] hover:border-emerald-500/20 text-[var(--text-primary)] flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+          >
+            <span>Explore Milestones Ledger</span>
+            <ChevronRight size={12} />
+          </button>
         </div>
       </section>
 

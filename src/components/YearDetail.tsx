@@ -52,19 +52,17 @@ export const YearDetail: React.FC = () => {
         </button>
         <div className="flex flex-col">
           <h1 className="text-3xl font-extrabold tracking-tight font-display bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
-            {currentYear} Year Expiration
+            Annual Journey Progress
           </h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-            A granular breakdown of the current calendar year's expiration in real-time.
+            A granular breakdown of the current calendar year's orbital progression in real-time.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
         {/* Left: Giant Progress Circular Gauge */}
-        <div className="lg:col-span-1 glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-between text-center gap-6">
-          <span className="text-xs font-bold text-[var(--text-muted)] tracking-widest uppercase">Expiration Rate</span>
-
+        <div className="lg:col-span-1 glass-card rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-6">
           <div className="relative w-48 h-48 flex items-center justify-center">
             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 160 160">
               <circle cx="80" cy="80" r="70" className="stroke-[var(--bg-ring-track)] fill-transparent" strokeWidth="10" />
@@ -72,20 +70,27 @@ export const YearDetail: React.FC = () => {
                 cx="80" 
                 cy="80" 
                 r="70" 
-                className="fill-transparent stroke-emerald-500 stroke-linecap-round" 
+                className="fill-transparent stroke-linecap-round" 
                 strokeWidth="10"
+                stroke="url(#yearDetailGradient)"
                 strokeDasharray="439.8"
                 strokeDashoffset={439.8 - (metrics.yearProgress / 100) * 439.8}
+                style={{ filter: 'drop-shadow(0 0 6px rgba(16, 185, 129, 0.6))' }}
               />
+              <defs>
+                <linearGradient id="yearDetailGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#10b981" />
+                  <stop offset="100%" stopColor="#3b82f6" />
+                </linearGradient>
+              </defs>
             </svg>
             <div className="absolute flex flex-col items-center justify-center">
               <div className="text-xl sm:text-2xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
-                {metrics.yearProgress.toFixed(8).split('').map((char, idx) => (
+                {metrics.yearProgress.toFixed(6).split('').map((char, idx) => (
                   <SlidingDigit key={`year-${idx}`} value={char} />
                 ))}
                 <span className="text-sm font-bold ml-0.5">%</span>
               </div>
-              <span className="text-[9px] text-[var(--text-muted)] tracking-widest uppercase mt-2 font-bold">Expired</span>
             </div>
           </div>
 
@@ -106,10 +111,10 @@ export const YearDetail: React.FC = () => {
                     <span className="text-[var(--text-secondary)] font-medium">{q.name}</span>
                     <span className="text-emerald-500 font-modern font-black text-sm">{q.progress.toFixed(2)}%</span>
                   </div>
-                  <div className="w-full h-2 bg-[var(--bg-ring-track)] rounded-full overflow-hidden border border-[var(--border-card)]">
+                  <div className="w-full h-2 bg-[var(--bg-ring-track)] rounded-full overflow-hidden p-[1px] border border-white/5">
                     <div 
-                      className="h-full bg-emerald-500 rounded-full transition-all duration-300"
-                      style={{ width: `${q.progress}%` }}
+                      className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300"
+                      style={{ width: `${q.progress}%`, boxShadow: '0 0 10px rgba(16, 185, 129, 0.45)' }}
                     />
                   </div>
                 </div>

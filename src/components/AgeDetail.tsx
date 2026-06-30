@@ -60,13 +60,13 @@ export const AgeDetail: React.FC = () => {
       <div className="flex flex-col gap-3">
         <button 
           onClick={() => navigate(`/${dob}`)}
-          className="flex items-center gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-emerald-500 transition-colors w-fit cursor-pointer"
+          className="flex items-center gap-2 text-xs font-bold text-[var(--text-muted)] hover:text-[#d6fb00] transition-colors w-fit cursor-pointer"
         >
           <ArrowLeft size={14} />
           <span>Back to Overview</span>
         </button>
         <div className="flex flex-col">
-          <h1 className="text-3xl font-extrabold tracking-tight font-display bg-gradient-to-r from-emerald-400 to-teal-400 bg-clip-text text-transparent">
+          <h1 className="text-3xl font-extrabold tracking-tight font-display bg-gradient-to-r from-[#d6fb00] to-[#ecffb6] bg-clip-text text-transparent">
             Precise Age Timeline
           </h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
@@ -76,12 +76,12 @@ export const AgeDetail: React.FC = () => {
       </div>
 
       {/* Main Odometer Display */}
-      <section className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5 items-start relative overflow-hidden bg-gradient-to-br from-emerald-500/5 to-transparent">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <section className="glass-card rounded-3xl p-6 sm:p-8 flex flex-col gap-5 items-start relative overflow-hidden bg-gradient-to-br from-[#00545f]/20 via-[#00545f]/5 to-transparent border border-[#00545f]/20 shadow-[0_8px_32px_rgba(0,84,95,0.15)]">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#d6fb00]/5 rounded-full blur-3xl pointer-events-none" />
         
         <span className="text-[10px] font-bold text-[var(--text-muted)] tracking-widest uppercase">Ticking Counter</span>
         
-        <div className="text-4xl sm:text-5xl lg:text-7xl font-black font-modern tracking-tight leading-none flex items-center select-none text-emerald-500">
+        <div className="text-4xl sm:text-5xl lg:text-7xl font-black font-modern tracking-tight leading-none flex items-center select-none text-[#d6fb00] drop-shadow-[0_0_12px_rgba(214,251,0,0.35)]">
           {integerAge.toString().split('').map((char, idx) => (
             <SlidingDigit key={`int-${idx}`} value={char} />
           ))}
@@ -90,43 +90,43 @@ export const AgeDetail: React.FC = () => {
           ))}
         </div>
 
-        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[var(--border-card)]/50 pt-4 w-full">
-          You have lived exactly <strong className="text-[var(--text-primary)]">{metrics.daysLived.toLocaleString()}</strong> days, or <strong className="text-[var(--text-primary)]">{metrics.hoursLived.toLocaleString()}</strong> hours, or <strong className="text-[var(--text-primary)]">{metrics.secondsLived.toLocaleString()}</strong> seconds on Earth.
+        <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed border-t border-[#00545f]/20 pt-4 w-full">
+          You have lived exactly <strong className="text-[#ecffb6] font-semibold">{metrics.daysLived.toLocaleString()}</strong> days, or <strong className="text-[#ecffb6] font-semibold">{metrics.hoursLived.toLocaleString()}</strong> hours, or <strong className="text-[#ecffb6] font-semibold">{metrics.secondsLived.toLocaleString()}</strong> seconds on Earth.
         </p>
       </section>
 
       {/* Breakdown Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Planet Ages */}
-        <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
+        <div className="glass-card rounded-3xl p-6 flex flex-col gap-4 border border-[var(--border-card)]">
           <div className="flex items-center gap-2 text-[var(--text-muted)] border-b border-[var(--border-card)] pb-3">
-            <Globe2 size={15} />
+            <Globe2 size={15} className="text-[#d6fb00]" />
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Cosmic Rotations</span>
           </div>
           <div className="flex flex-col gap-3">
             {planetAges.slice(0, 5).map((p) => (
-              <div key={p.name} className="flex justify-between items-center text-xs py-1 border-b border-[var(--border-card)]/10 last:border-none">
+              <div key={p.name} className="flex justify-between items-center text-xs py-1 border-b border-[#00545f]/10 last:border-none">
                 <div className="flex items-center gap-2">
                   {getPlanetIcon(p.name)}
                   <span className="text-[var(--text-secondary)]">{p.name} Age</span>
                 </div>
-                <span className="text-emerald-500 font-mono font-bold">{p.age.toFixed(3)} years</span>
+                <span className="text-[#d6fb00] font-mono font-bold">{p.age.toFixed(3)} years</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Milestones list */}
-        <div className="glass-card rounded-3xl p-6 flex flex-col gap-4">
+        <div className="glass-card rounded-3xl p-6 flex flex-col gap-4 border border-[var(--border-card)]">
           <div className="flex items-center gap-2 text-[var(--text-muted)] border-b border-[var(--border-card)] pb-3">
-            <Award size={15} />
+            <Award size={15} className="text-[#d6fb00]" />
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-primary)]">Chronological Milestones</span>
           </div>
           <div className="flex flex-col gap-3">
             {milestonesList.map((m, idx) => {
               const isCompleted = m.value.getTime() < Date.now();
               return (
-                <div key={idx} className="flex justify-between items-center text-xs py-1 border-b border-[var(--border-card)]/10 last:border-none">
+                <div key={idx} className="flex justify-between items-center text-xs py-1 border-b border-[#00545f]/10 last:border-none">
                   <div className="flex flex-col">
                     <span className="text-[var(--text-primary)] font-bold">{m.title}</span>
                     <span className="text-[9px] text-[var(--text-muted)]">
@@ -134,9 +134,9 @@ export const AgeDetail: React.FC = () => {
                     </span>
                   </div>
                   {isCompleted ? (
-                    <span className="text-[8px] font-bold text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">Completed</span>
+                    <span className="text-[8px] font-bold text-[#d6fb00] bg-[#d6fb00]/10 border border-[#d6fb00]/25 px-2 py-0.5 rounded-full uppercase tracking-wider">Completed</span>
                   ) : (
-                    <span className="text-[8px] font-bold text-amber-500 bg-amber-500/10 px-2 py-0.5 rounded-full uppercase tracking-wider">Upcoming</span>
+                    <span className="text-[8px] font-bold text-[#ecffb6] bg-[#00545f]/20 border border-[#00545f]/40 px-2 py-0.5 rounded-full uppercase tracking-wider">Upcoming</span>
                   )}
                 </div>
               );

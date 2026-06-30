@@ -37,7 +37,7 @@ export const Sparkline: React.FC<SparklineProps> = ({ color }) => {
 
       // Draw path
       ctx.beginPath();
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.5;
       ctx.strokeStyle = color;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
@@ -54,7 +54,14 @@ export const Sparkline: React.FC<SparklineProps> = ({ color }) => {
           ctx.lineTo(x, y);
         }
       }
+      
+      // Apply neon glow to stroke
+      ctx.shadowBlur = 8;
+      ctx.shadowColor = color;
       ctx.stroke();
+      
+      // Reset glow for the filled gradient area
+      ctx.shadowBlur = 0;
 
       // Draw gradient fill below the sparkline
       ctx.lineTo(rect.width, rect.height);
@@ -62,7 +69,7 @@ export const Sparkline: React.FC<SparklineProps> = ({ color }) => {
       ctx.closePath();
       
       const gradient = ctx.createLinearGradient(0, 0, 0, rect.height);
-      gradient.addColorStop(0, `${color}20`); // 12% opacity
+      gradient.addColorStop(0, `${color}25`); // 14% opacity
       gradient.addColorStop(1, `${color}00`); // 0% opacity
       ctx.fillStyle = gradient;
       ctx.fill();

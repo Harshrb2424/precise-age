@@ -6,30 +6,52 @@
   --font-display: 'Lora', Georgia, serif;
   --font-mono: 'JetBrains Mono', monospace;
   --font-modern: 'Outfit', sans-serif;
+
+  /* Redefine tailwind colors globally using theme-aware CSS custom variables */
+  --color-emerald-500: var(--accent-primary);
+  --color-emerald-400: var(--accent-secondary);
+  --color-emerald-600: var(--accent-dark);
+  --color-emerald-300: var(--accent-light);
+  --color-teal-500: var(--accent-dark);
+  --color-teal-400: var(--accent-secondary);
 }
 
 :root {
-  --bg-primary: #050508;
-  --bg-secondary: #0c0c10;
-  --bg-card: rgba(18, 18, 24, 0.75);
-  --border-card: rgba(255, 255, 255, 0.08);
-  --bg-hero: linear-gradient(135deg, rgba(18, 18, 24, 0.85) 0%, rgba(10, 10, 15, 0.6) 100%);
-  --bg-ring-track: rgba(255, 255, 255, 0.03);
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  --bg-primary: #06231D;
+  --bg-secondary: #0C342C;
+  --bg-card: rgba(12, 52, 44, 0.55);
+  --border-card: rgba(226, 251, 206, 0.06);
+  --bg-hero: linear-gradient(135deg, rgba(12, 52, 44, 0.65) 0%, rgba(6, 35, 29, 0.35) 100%);
+  --bg-ring-track: rgba(226, 251, 206, 0.02);
+  --text-primary: #FFFDEE;
+  --text-secondary: #E2FBCE;
+  --text-muted: #076653;
+  --shadow-card: 0 8px 32px 0 rgba(3, 15, 13, 0.55);
+
+  /* Theme-aware variables for Dark Mode */
+  --accent-primary: #E3EF26; /* neon lime */
+  --accent-secondary: #E2FBCE; /* soft light yellow-green */
+  --accent-dark: #076653; /* dark teal-green */
+  --accent-light: #FFFDEE; /* off-white cream */
 }
 
 :root[data-theme="light"] {
-  --bg-primary: #f9fafb;
-  --bg-secondary: #f3f4f6;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --border-card: rgba(0, 0, 0, 0.08);
-  --bg-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 244, 246, 0.7) 100%);
-  --bg-ring-track: rgba(0, 0, 0, 0.03);
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #9ca3af;
+  --bg-primary: #FFFDEE;
+  --bg-secondary: #E2FBCE;
+  --bg-card: rgba(255, 255, 255, 0.6);
+  --border-card: rgba(7, 102, 83, 0.08);
+  --bg-hero: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(226, 251, 206, 0.55) 100%);
+  --bg-ring-track: rgba(7, 102, 83, 0.02);
+  --text-primary: #06231D;
+  --text-secondary: #076653;
+  --text-muted: #739f97;
+  --shadow-card: 0 8px 32px 0 rgba(7, 102, 83, 0.06);
+
+  /* Theme-aware variables for Light Mode (High Contrast) */
+  --accent-primary: #076653; /* dark teal-green (highly readable on light backgrounds) */
+  --accent-secondary: #0C342C; /* deep forest green */
+  --accent-dark: #E3EF26; /* neon lime */
+  --accent-light: #FFFDEE; /* off-white cream */
 }
 
 body {
@@ -42,13 +64,29 @@ body {
   padding: 0;
 }
 
+/* Sleek custom scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-card);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(227, 239, 38, 0.3);
+}
+
 /* Custom styles for aurora blobs */
 .aurora-blob {
   position: fixed;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(130px);
   z-index: -10;
-  opacity: 0.15;
+  opacity: 0.14;
   pointer-events: none;
   transition: opacity 0.5s ease;
 }
@@ -58,15 +96,15 @@ body {
   left: 20%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, #22c55e 0%, transparent 80%);
+  background: radial-gradient(circle, #E3EF26 0%, transparent 80%);
 }
 
 .aurora-2 {
   bottom: 10%;
-  right: 10%;
+  right: 15%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, #a855f7 0%, transparent 80%);
+  background: radial-gradient(circle, #076653 0%, transparent 80%);
 }
 
 .aurora-3 {
@@ -74,15 +112,36 @@ body {
   left: -10%;
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, #3b82f6 0%, transparent 80%);
+  background: radial-gradient(circle, #E2FBCE 0%, transparent 80%);
+}
+
+.aurora-4 {
+  bottom: 25%;
+  right: -5%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, #0C342C 0%, transparent 80%);
 }
 
 /* Glassmorphism utility card */
 .glass-card {
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(227, 239, 38, 0.22);
+  box-shadow: 0 16px 48px 0 rgba(3, 15, 13, 0.65);
+}
+
+:root[data-theme="light"] .glass-card:hover {
+  border-color: rgba(7, 102, 83, 0.25);
+  box-shadow: 0 16px 48px 0 rgba(7, 102, 83, 0.12);
 }
 
 /* Circular Progress ring animation */

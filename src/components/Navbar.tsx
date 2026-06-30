@@ -24,7 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
           <svg className="w-5 h-5 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
           </svg>
-          <span className="text-white tracking-tight">time.harshrb.in</span>
+          <span className="text-[var(--text-primary)] tracking-tight">time.harshrb.in</span>
         </Link>
       </div>
 
